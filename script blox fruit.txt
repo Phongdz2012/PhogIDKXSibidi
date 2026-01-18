@@ -1,0 +1,436 @@
+--------------------------------------------------
+-- 🌸 PHONGIDK PREMIUM NOTIFY UI (DELTA FRIENDLY)
+--------------------------------------------------
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local Lighting = game:GetService("Lighting")
+local player = Players.LocalPlayer
+
+local Blur = Instance.new("BlurEffect")
+Blur.Size = 0
+Blur.Parent = Lighting
+
+TweenService:Create(Blur, TweenInfo.new(0.6), {Size = 18}):Play()
+
+local NotifyGui = Instance.new("ScreenGui")
+NotifyGui.Name = "PhongIDK_Notify"
+NotifyGui.IgnoreGuiInset = true
+NotifyGui.Parent = player:WaitForChild("PlayerGui")
+
+local lines = {
+    "🎉 CHÚC MỪNG NĂM MỚI 2026 🎉",
+    "Chúc Mọi Người Dùng Script Của PhongIDK",
+    "Một Năm Mới Nhiều May Mắn & Tài Lộc 💰",
+    "Trải Nghiệm Script Mượt Mà & Ổn Định ✨",
+    "Hạnh Phúc – Bình An – Thành Công ❤️",
+    "🎁 Bắt Đầu Trải Nghiệm Ngay 🎁"
+}
+
+local startY, midY, holdTime = -0.2, 0.18, 2
+
+local function showLine(text, delay)
+    task.delay(delay, function()
+        local label = Instance.new("TextLabel", NotifyGui)
+        label.AnchorPoint = Vector2.new(0.5,0.5)
+        label.Position = UDim2.new(0.5,0,startY,0)
+        label.Size = UDim2.new(0.9,0,0,60)
+        label.BackgroundTransparency = 1
+        label.Text = text
+        label.Font = Enum.Font.GothamBold
+        label.TextScaled = true
+        label.TextTransparency = 1
+        label.TextStrokeTransparency = 1
+        label.TextColor3 = Color3.fromRGB(255,120,200)
+        label.TextStrokeColor3 = Color3.fromRGB(255,255,255)
+
+        TweenService:Create(label,TweenInfo.new(0.6,Enum.EasingStyle.Quart),{
+            Position = UDim2.new(0.5,0,midY,0),
+            TextTransparency = 0,
+            TextStrokeTransparency = 0
+        }):Play()
+
+        task.delay(holdTime,function()
+            TweenService:Create(label,TweenInfo.new(0.5),{
+                Position = UDim2.new(0.5,0,midY-0.08,0),
+                TextTransparency = 1,
+                TextStrokeTransparency = 1
+            }):Play()
+            task.wait(0.6)
+            label:Destroy()
+        end)
+    end)
+end
+
+local t = 0
+for _,v in ipairs(lines) do
+    showLine(v,t)
+    t += holdTime
+end
+
+task.delay(t+1,function()
+    TweenService:Create(Blur,TweenInfo.new(0.6),{Size=0}):Play()
+    task.wait(0.6)
+    Blur:Destroy()
+    NotifyGui:Destroy()
+end)
+
+--------------------------------------------------
+-- ⏳ WAIT
+--------------------------------------------------
+task.wait(1)
+
+--------------------------------------------------
+-- 🌈 LOAD RAYFIELD (UI ENHANCED)
+--------------------------------------------------
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+--------------------------------------------------
+-- 🔐 CONFIG KEY
+--------------------------------------------------
+local CorrectKey = "PhongIDK......"
+local GetKeyLink = "https://link4sub.com/xzSC7zf3Rd"
+local InputKey = ""
+
+--------------------------------------------------
+-- 🌟 MAIN WINDOW
+--------------------------------------------------
+local Window = Rayfield:CreateWindow({
+    Name = "🌸 PhongIDK Key System",
+    LoadingTitle = "PhongIDK Hub",
+    LoadingSubtitle = "Premium UI • Delta Ready",
+    Theme = "Dark",
+    ConfigurationSaving = {Enabled = false},
+    Discord = {Enabled = false},
+    KeySystem = false
+})
+
+local KeyTab = Window:CreateTab("🔑 Nhập Key", 4483362458)
+
+KeyTab:CreateParagraph({
+    Title = "📌 Hướng Dẫn",
+    Content = "Nhấn Get Key → Lấy Key → Nhập Key → Xác Nhận"
+})
+
+KeyTab:CreateInput({
+    Name = "🔐 Nhập Key",
+    PlaceholderText = "Nhập key tại đây",
+    RemoveTextAfterFocusLost = false,
+    Callback = function(v)
+        InputKey = v
+    end
+})
+
+KeyTab:CreateButton({
+    Name = "📋 Get Key",
+    Callback = function()
+        setclipboard(GetKeyLink)
+        Rayfield:Notify({
+            Title = "Get Key",
+            Content = "Đã copy link lấy key",
+            Duration = 3
+        })
+    end
+})
+
+--------------------------------------------------
+-- ✅ VERIFY KEY (GIỮ NGUYÊN LOGIC)
+--------------------------------------------------
+KeyTab:CreateButton({
+    Name = "✅ Xác Nhận Key",
+    Callback = function()
+
+        if InputKey ~= CorrectKey then
+            Rayfield:Notify({Title="Sai Key",Content="Vui lòng nhập lại!",Duration=3})
+            return
+        end
+
+        Rayfield:Notify({Title="Thành Công",Content="Đang tải PhongIDK Hub...",Duration=2})
+        pcall(function() Window:Destroy() end)
+        task.wait(0.3)
+
+
+        Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+        local NewWindow = Rayfield:CreateWindow({
+            Name = "PhongIDK Hub",
+            LoadingTitle = "PhongIDK",
+            LoadingSubtitle = "Hub FreeMium",
+            ConfigurationSaving = {Enabled = false},
+            Discord = {Enabled = false},
+            KeySystem = false
+        })
+--------------------------------------------------
+-- 🎬 PHONGIDK INTRO (DELTA FRIENDLY)
+--------------------------------------------------
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local Lighting = game:GetService("Lighting")
+local player = Players.LocalPlayer
+
+-- Blur
+local Blur = Instance.new("BlurEffect")
+Blur.Size = 0
+Blur.Parent = Lighting
+TweenService:Create(Blur, TweenInfo.new(0.6), {Size = 24}):Play()
+
+-- ScreenGui
+local IntroGui = Instance.new("ScreenGui")
+IntroGui.IgnoreGuiInset = true
+IntroGui.ResetOnSpawn = false
+IntroGui.Parent = player:WaitForChild("PlayerGui")
+
+-- Background
+local Bg = Instance.new("Frame", IntroGui)
+Bg.Size = UDim2.fromScale(1,1)
+Bg.BackgroundColor3 = Color3.fromRGB(10,10,15)
+Bg.BackgroundTransparency = 1
+
+TweenService:Create(Bg, TweenInfo.new(0.5), {BackgroundTransparency = 0}):Play()
+
+-- Logo Text
+local Logo = Instance.new("TextLabel", Bg)
+Logo.AnchorPoint = Vector2.new(0.5,0.5)
+Logo.Position = UDim2.fromScale(0.5,0.42)
+Logo.Size = UDim2.fromScale(0.8,0.12)
+Logo.BackgroundTransparency = 1
+Logo.Text = "PHONGIDK HUB"
+Logo.Font = Enum.Font.GothamBlack
+Logo.TextScaled = true
+Logo.TextTransparency = 1
+Logo.TextColor3 = Color3.fromRGB(255,120,200)
+Logo.TextStrokeTransparency = 1
+Logo.TextStrokeColor3 = Color3.fromRGB(255,255,255)
+
+-- Subtitle
+local Sub = Instance.new("TextLabel", Bg)
+Sub.AnchorPoint = Vector2.new(0.5,0.5)
+Sub.Position = UDim2.fromScale(0.5,0.52)
+Sub.Size = UDim2.fromScale(0.7,0.06)
+Sub.BackgroundTransparency = 1
+Sub.Text = "Premium Script • Delta Executor"
+Sub.Font = Enum.Font.Gotham
+Sub.TextScaled = true
+Sub.TextTransparency = 1
+Sub.TextColor3 = Color3.fromRGB(220,220,220)
+
+-- Loading Bar
+local BarBG = Instance.new("Frame", Bg)
+BarBG.AnchorPoint = Vector2.new(0.5,0.5)
+BarBG.Position = UDim2.fromScale(0.5,0.62)
+BarBG.Size = UDim2.fromScale(0.5,0.02)
+BarBG.BackgroundColor3 = Color3.fromRGB(40,40,50)
+BarBG.BackgroundTransparency = 0.2
+BarBG.BorderSizePixel = 0
+Instance.new("UICorner", BarBG).CornerRadius = UDim.new(1,0)
+
+local Bar = Instance.new("Frame", BarBG)
+Bar.Size = UDim2.fromScale(0,1)
+Bar.BackgroundColor3 = Color3.fromRGB(255,120,200)
+Bar.BorderSizePixel = 0
+Instance.new("UICorner", Bar).CornerRadius = UDim.new(1,0)
+
+-- Tween In
+TweenService:Create(Logo, TweenInfo.new(0.6), {
+    TextTransparency = 0,
+    TextStrokeTransparency = 0
+}):Play()
+
+TweenService:Create(Sub, TweenInfo.new(0.6), {
+    TextTransparency = 0
+}):Play()
+
+TweenService:Create(Bar, TweenInfo.new(2.2, Enum.EasingStyle.Quad), {
+    Size = UDim2.fromScale(1,1)
+}):Play()
+
+-- Outro
+task.delay(2.6, function()
+    TweenService:Create(Bg, TweenInfo.new(0.5), {BackgroundTransparency = 1}):Play()
+    TweenService:Create(Logo, TweenInfo.new(0.5), {TextTransparency = 1}):Play()
+    TweenService:Create(Sub, TweenInfo.new(0.5), {TextTransparency = 1}):Play()
+    TweenService:Create(Blur, TweenInfo.new(0.6), {Size = 0}):Play()
+    task.wait(0.6)
+    IntroGui:Destroy()
+    Blur:Destroy()
+end)
+
+task.wait(3)
+
+        local Farm = NewWindow:CreateTab("🌾 Farm Hub", 4483362458)
+        local Kaitun = NewWindow:CreateTab("🤖 Kaitun", 4483362458)
+        local PVP = NewWindow:CreateTab("🎯 PVP / Aim", 4483362458)
+
+        local function Btn(tab, name, url)
+            tab:CreateButton({
+                Name = name,
+                Callback = function()
+                    Rayfield:Notify({Title="Running", Content=name, Duration=2})
+                    pcall(function() loadstring(game:HttpGet(url))() end)
+                end
+            })
+        end
+
+        --------------------------------------------------
+        -- 🌾 FARM HUB (FULL)
+        --------------------------------------------------
+        Btn(Farm,"BlueX Hub","https://raw.githubusercontent.com/Dev-BlueX/BlueX-Hub/main/Main.lua")
+        Btn(Farm,"HoHo Hub","https://raw.githubusercontent.com/acsu123/HOHO_H/main/Loading_UI")
+        Btn(Farm,"Raito Hub","https://raw.githubusercontent.com/Efe0626/RaitoHub/main/Script")
+        Btn(Farm,"Speed Hub X","https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua")
+        Btn(Farm,"Gravity Hub","https://raw.githubusercontent.com/Dev-GravityHub/BloxFruit/main/Main.lua")
+        Btn(Farm,"Alchemy Hub","https://raw.githubusercontent.com/AlchemyHub/AlchemyHub/main/AlchemyHub.lua")
+        Btn(Farm,"Adel Hub","https://raw.githubusercontent.com/AdelOnTop/Adel-Hub/main/Main.lua")
+        Btn(Farm,"MatHub","https://raw.githubusercontent.com/mattttttttttttttttttttttttt/MatHub/main/Main.lua")
+        Btn(Farm,"Kee Hub V2","https://raw.githubusercontent.com/KeeHub/KeeHub/main/KeeHub.lua")
+        Btn(Farm,"ThunderZ Chest","https://raw.githubusercontent.com/ThunderZ-05/HUB/main/Script.lua")
+        Btn(Farm,"Tsuo Hub","https://raw.githubusercontent.com/Tsuo7/TsuoHub/main/Tsuoscripts")
+        Btn(Farm,"W-Azure","https://api.luarmor.net/files/v3/loaders/3b2169cf53bc6104dabe8e19562e5cc2.lua")
+        Btn(Farm,"Arc Hub","https://raw.githubusercontent.com/ChopLoris/ArcHub/main/main.lua")
+        Btn(Farm,"Volcano Hub","https://raw.githubusercontent.com/wpisstestfprg/Volcano/main/VolcanoNewUpdated.luau")
+        Btn(Farm,"Frostware","https://frostware.onrender.com/fw")
+        Btn(Farm,"Teddy Hub","https://raw.githubusercontent.com/Teddyseetink/Haidepzai/refs/heads/main/TeddyHub.lua")
+        Btn(Farm,"ThanHub","https://raw.githubusercontent.com/thantzy/thanhub/refs/heads/main/thanv1")
+        Btn(Farm,"Banana Hub","https://raw.githubusercontent.com/Nghia11n/Banana-Hub/main/bananahub.lua")
+        Btn(Farm,"Quantum","https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/QuantumOnyx.lua")
+        Btn(Farm,"Maru Hub","https://raw.githubusercontent.com/NinoGod/Free-Script/main/Maru-x-Hub-Free.lua")
+        Btn(Farm,"Andepzai Hub","https://raw.githubusercontent.com/h6hbii/AnDepZaiHub/refs/heads/main/AndepzaiHub.lua")
+        Btn(Farm,"CokkaHub","https://raw.githubusercontent.com/UserDevEthical/Loadstring/main/CokkaHub.lua")
+        Btn(Farm,"TuanAnhIOS","https://raw.githubusercontent.com/AnhTuanDzai-Hub/TuanAnhIOS/refs/heads/main/TuanAnhIOS-Main.Lua")
+        Btn(Farm,"LeafHub","https://leaf-zeta.onrender.com/api/script")
+        Btn(Farm,"ChickenHub","https://raw.githubusercontent.com/DevHub-roblox/script-Chicken-Hub/refs/heads/main/game/BloxFruit/main.lua")
+        Btn(Farm,"DeepHub","https://raw.githubusercontent.com/GoblinKun009/Script/refs/heads/main/Deep")
+        Btn(Farm,"KiwiHub","https://raw.githubusercontent.com/HieuDepTrai-Z/KiwiHubFree/refs/heads/main/KiwiHub.lua")
+        Btn(Farm,"NanaHub","https://raw.githubusercontent.com/NaNacuti/nanabeo/refs/heads/main/NaNaTVHub.lua")
+        Btn(Farm,"BaconHub","https://raw.githubusercontent.com/vinh129150/hack/refs/heads/main/BaconHub.lua")
+        Btn(Farm,"HNTLHub","https://raw.githubusercontent.com/q8ta0e/source/main/HNTL_Hub_BF.lua")
+        Btn(Farm,"Redz Fake","http://raw.githubusercontent.com/trungdao2k4/redz/refs/heads/main/main.lua")
+        Btn(Farm,"ZynHub","https://raw.githubusercontent.com/GoblinKun009/Script/refs/heads/main/ZynHub")
+        Btn(Farm,"ZinnerHub","https://zuwz.me/Ls-Zee-Hub")
+        Btn(Farm,"Hinishi Ui Maru","https://raw.githubusercontent.com/Dev-Hinishi/Hinishi-Hub/refs/heads/main/BetaVersion.lua")
+        Btn(Farm,"ZisHub","https://raw.githubusercontent.com/LuaCrack/Zis/refs/heads/main/ZisHrVn")
+        Btn(Farm,"NazuXHub","https://raw.githubusercontent.com/NguyenAnhKhoaX/AnhKhoa2279/refs/heads/main/NazuXHubMain.lua")
+        Btn(Farm,"RiseHub","https://raw.githubusercontent.com/asher-realrise/project/refs/heads/main/loadder.lua")
+        Btn(Farm,"RubuV6","https://raw.githubusercontent.com/Teddyseetink/RUBU/refs/heads/main/RUBUV6.lua")
+        
+        --------------------------------------------------
+        -- 🤖 KAITUN HUB
+        --------------------------------------------------
+        local function KaitunBtn(name, func)
+            Kaitun:CreateButton({
+                Name = name,
+                Callback = function()
+                    Rayfield:Notify({Title="Kaitun", Content=name, Duration=2})
+                    pcall(func)
+                end
+            })
+        end
+
+        KaitunBtn("Hinishi Kaitun (MAX)", function()
+            _G.Hinishi_Hub_Kaitun_Blox_Fruits = {
+                Misc = {["Hop If Admin Join"]=true,["Auto Pull Lever"]=true,["Auto Aura RGB"]=true},
+                Mastery = {["Blox Fruit"]=true,["Sword"]=true,["Gun"]=true}
+            }
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-Hinishi/Hinishi-Hub/main/Kaitun"))()
+        end)
+
+        KaitunBtn("Bacon Kaitun", function()
+            getgenv().SettingFarm = {
+                Farm = {Team="Pirates"},
+                Race = {["Evo Race V2"]=true,["RGB Haki"]=true}
+            }
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/vinh129150/hack/main/KaitunBF.lua"))()
+        end)
+
+        KaitunBtn("Hiru Kaitun", function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/HiruHub/Kaitun/main/Main.lua"))()
+        end)
+
+        KaitunBtn("Simple Kaitun", function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/SimpleHubBF/Kaitun/main/Kaitun.lua"))()
+        end)
+                KaitunBtn("LonelyKaitun", function()
+            getgenv().AutoExecute = true
+getgenv().SettingFarm = {
+["Reset Teleport"] = {
+["Enabled"] = false,
+["Delay Reset"] = 3,
+["Item Dont Reset"] = {
+["Fruit"] = {
+["Enabled"] = true,
+["All Fruit"] = true,
+["Select Fruit"] = {
+["Enabled"] = false,
+["Fruit"] = {}
+}
+}
+}
+},
+["White Screen"] = false,
+["Lock Fps"] = {
+["Enabled"] = true,
+["FPS"] = 360
+},
+["Get Items"] = {
+["Saber"] = true,
+["Godhuman"] = true,
+["Skull Guitar"] = true,
+["Mirror Fractal"] = true,
+["Cursed Dual Katana"] = true,
+["Upgrade Race V2-V3"] = true,
+["Auto Pull Lever"] = true,
+["Shark Anchor"] = true,
+},
+["Get Rare Items"] = {
+["Rengoku"] = false,
+["Dragon Trident"] = false,
+["Pole (1st Form)"] = false,
+["Gravity Blade"] = false
+},
+["Farm Fragments"] = {
+["Enabled"] = false,
+["Fragment"] = 50000
+},
+["Chat"] = {
+["Enabled"] = true,
+["Text"] = "",
+["Delay"] = "150"
+},
+["Auto Summon Rip Indra"] = true,
+["Select Hop"] = {
+["Hop Server If Have Player Near"] = false,
+["Hop Find Rip Indra Get Valkyrie Helm or Get Tushita"] = true,
+["Hop Find Dough King Get Mirror Fractal"] = false,
+["Hop Find Raids Castle [CDK]"] = true,
+["Hop Find Cake Queen [CDK]"] = true,
+["Hop Find Soul Reaper [CDK]"] = true,
+["Hop Find Darkbeard [SG]"] = true,
+["Hop Find Mirage [ Pull Lever ]"] = false
+},
+["Farm Mastery"] = {
+["Melee"] = false,
+["Sword"] = false
+},
+["Buy Haki"] = {
+["Enhancement"] = false,
+["Skyjump"] = true,
+["Flash Step"] = true,
+["Observation"] = true
+}
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/LongHip12/LonelyHub/refs/heads/main/LonelyHub-KaitunBF.lua"))()
+        end)
+        KaitunBtn("SimpleKaitun", function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/SimpleHubBF/Kaitun/main/Kaitun.lua"))()
+        end)
+        KaitunBtn("AndepzaiKaitun", function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/AnDepZaiHub/AnDepZaiHubBeta/refs/heads/main/adzKaitun.lua"))()
+        end)
+
+        --------------------------------------------------
+        -- 🎯 PVP
+        --------------------------------------------------
+        Btn(PVP,"Aim Assist","https://raw.githubusercontent.com/Exunys/Aimbot/main/Aimbot.lua")
+        Btn(PVP,"Silent Aim","https://raw.githubusercontent.com/ttwizz/Open-Aimbot/master/source.lua")
+        Btn(PVP,"Hitbox Expander","https://raw.githubusercontent.com/Vcsk/RobloxScripts/main/HitboxExpander.lua")
+    end
+})
